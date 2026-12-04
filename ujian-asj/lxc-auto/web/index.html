@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TKJ SMK Wirasaba</title>
+<style>
+:root{--ink:#14232e;--paper:#f4f7f8;--card:#fff;--teal:#0e6a75;--cable:#d9651c;--line:#cdd9de;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--ink:#e4edf0;--paper:#0f1a21;--card:#16252e;--teal:#5cc2ce;--cable:#f08a47;--line:#2b3d48}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+*{box-sizing:border-box}
+html{scroll-padding-top:4rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+a{color:var(--teal)}
+a:focus-visible{outline:3px solid var(--cable);outline-offset:2px}
+header{position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:1px solid var(--line)}
+nav,main,.hero,footer{max-width:880px;margin:auto;padding-left:1.25rem;padding-right:1.25rem}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;padding-top:.7rem;padding-bottom:.7rem}
+nav a{font-weight:600;text-decoration:none}
+.hero{padding-top:3.5rem;padding-bottom:2rem}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:0 0 .6rem}
+.hero p{max-width:60ch;margin:0}
+.ports{display:flex;gap:.5rem;margin-top:2rem}
+.ports i{position:relative;width:28px;height:22px;border:2px solid var(--ink);border-radius:4px 4px 1px 1px}
+.ports i::before{content:"";position:absolute;top:-9px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--line)}
+.ports .on::before{background:var(--cable)}
+.ports .ok::before{background:var(--teal)}
+section{padding:2rem 0;border-top:1px solid var(--line)}
+h2{font-size:1.6rem;margin:0 0 .8rem}
+.timeline{list-style:none;margin:0;padding:0 0 0 1.2rem;border-left:3px solid var(--teal)}
+.timeline li{position:relative;margin-bottom:1rem}
+.timeline li::before{content:"";position:absolute;left:calc(-1.2rem - 7px);top:.6rem;width:11px;height:11px;border-radius:50%;background:var(--cable)}
+.grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+.grid li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:6px;padding:.8rem 1rem}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{text-align:left;vertical-align:top;padding:.6rem .8rem;border:1px solid var(--line)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.5rem;margin:0;padding:1rem 1.25rem;background:var(--card);border:1px solid var(--line);border-radius:6px}
+dt{font-weight:700}
+dd{margin:0}
+footer{padding-top:1.5rem;padding-bottom:3rem;border-top:1px solid var(--line);font-size:.9rem}
+@media(max-width:480px){dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="#sejarah">Sejarah TKJ</a>
+    <a href="#kejuruan">Kejuruan</a>
+    <a href="#website">Tentang Website</a>
+    <a href="#biodata">Biodata</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Teknik Komputer dan Jaringan</h1>
+  <p>SMK Wirasaba. Belajar merancang, membangun, dan merawat jaringan komputer.</p>
+  <div class="ports" aria-hidden="true"><i class="on"></i><i class="ok"></i><i class="on"></i><i></i><i class="ok"></i><i></i><i></i><i></i></div>
+</div>
+
+<main>
+  <!-- Edit isi tiap bagian sesuai soal ujian -->
+  <section id="sejarah">
+    <h2>Sejarah TKJ</h2>
+    <ol class="timeline">
+      <li><strong>Akhir 1990-an sampai 2000-an.</strong> Internet dan jaringan komputer mulai dipakai sekolah, kantor, dan warnet di Indonesia. Dunia kerja butuh teknisi yang bisa merakit PC, memasang kabel, dan mengelola jaringan.</li>
+      <li><strong>Program keahlian dibuka.</strong> SMK membuka program keahlian komputer dan jaringan untuk memenuhi kebutuhan itu. Program ini dikenal sebagai Teknik Komputer dan Jaringan (TKJ).</li>
+      <li><strong>Kurikulum 2013.</strong> TKJ menjadi kompetensi keahlian populer di bidang Teknologi Informasi dan Komunikasi, dengan materi administrasi server, routing, dan layanan jaringan.</li>
+      <li><strong>Kurikulum Merdeka.</strong> Nama kompetensi ini disesuaikan menjadi Teknik Jaringan Komputer dan Telekomunikasi (TJKT), dengan cakupan telekomunikasi dan teknologi jaringan terbaru.</li>
+    </ol>
+  </section>
+
+  <section id="kejuruan">
+    <h2>Kejuruan: TKJ SMK Wirasaba</h2>
+    <p>Kompetensi keahlian TKJ di SMK Wirasaba membekali siswa dengan keterampilan membangun dan merawat jaringan, dari kabel sampai server.</p>
+    <ul class="grid">
+      <li><strong>Jaringan dan routing.</strong> Router MikroTik, VLAN, hotspot, dan NAT.</li>
+      <li><strong>Server Linux.</strong> DNS, web server, HTTPS, dan layanan jaringan lain.</li>
+      <li><strong>Virtualisasi dan cloud.</strong> Proxmox, container LXC, dan private cloud.</li>
+      <li><strong>Monitoring dan troubleshooting.</strong> Netdata, SNMP, dan analisis gangguan jaringan.</li>
+      <li><strong>Perangkat keras.</strong> Perakitan PC, kabel UTP, dan fiber optik.</li>
+      <li><strong>Peluang kerja.</strong> Teknisi jaringan, administrator server, atau wirausaha di bidang IT.</li>
+    </ul>
+  </section>
+
+  <section id="website">
+    <h2>Tentang Website TKJ</h2>
+    <p>Website ini dibuat untuk Ujian Praktik TKJ. Server berjalan di container LXC Debian 13 pada Proxmox, dan seluruh layanannya dipasang otomatis dengan satu script (<code>setup.sh</code>).</p>
+    <div class="wrap">
+      <table>
+        <tr><th scope="row">Domain</th><td>lab-smk.wirasaba.net</td></tr>
+        <tr><th scope="row">Server</th><td>LXC Debian 13, IP 192.168.30.10</td></tr>
+        <tr><th scope="row">DNS</th><td>BIND9 (lab-smk, www, dan monitor)</td></tr>
+        <tr><th scope="row">Web</th><td>Apache2 dengan HTTPS (sertifikat self-signed)</td></tr>
+        <tr><th scope="row">Monitoring</th><td>Netdata di <a href="https://monitor.lab-smk.wirasaba.net">monitor.lab-smk.wirasaba.net</a>, termasuk SNMP router MikroTik 192.168.30.1</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="biodata">
+    <h2>Biodata</h2>
+    <!-- EDIT BIODATA DI SINI -->
+    <dl>
+      <dt>Nama</dt><dd>[Nama Lengkap]</dd>
+      <dt>Kelas</dt><dd>[Kelas, contoh: XII TKJ 1]</dd>
+      <dt>Sekolah</dt><dd>[SMK Wirasaba]</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>Ujian Praktik TKJ, SMK Wirasaba</footer>
+</body>
+</html>
