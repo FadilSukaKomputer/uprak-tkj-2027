@@ -41,6 +41,9 @@ Satu baris, siap copas:
 ```bash
 bash -c "$(wget -qO- https://raw.githubusercontent.com/FadilSukaKomputer/uprak-tkj-2027/main/ujian-asj/lxc-auto/setup.sh)"
 ```
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/FadilSukaKomputer/uprak-tkj-2027/main/ujian-asj/lxc-auto/setup.sh)"
+```
 
 Catatan:
 
