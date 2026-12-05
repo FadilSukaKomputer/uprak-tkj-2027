@@ -1,8 +1,8 @@
-# LXC Debian 13 - Setup Manual
+# LXC Debian 12 / 13 - Setup Manual
 
 Panduan manual (copas per blok) kalau tidak memakai [`setup.sh`](lxc-auto/setup.sh). Hasilnya sama dengan script otomatis.
 
-- Jalankan sebagai `root` di LXC Debian 13 (IP `192.168.30.10/24`, gateway `192.168.30.1`).
+- Jalankan sebagai `root` di LXC Debian 12 atau 13 (IP `192.168.30.10/24`, gateway `192.168.30.1`).
 - Domain: `lab-smk.wirasaba.net`, `www.lab-smk.wirasaba.net`, `monitor.lab-smk.wirasaba.net`.
 
 ## 1. Install Paket
@@ -125,21 +125,19 @@ apache2ctl configtest
 
 ## 5. Install Netdata & Config SNMP Router (192.168.30.1)
 
-Install lewat kickstart. Kalau gagal atau timeout, pakai `apt install -y netdata`.
+Netdata dipasang sebagai static build di `/opt/netdata`, tanpa bergantung pada repo `apt` (paket `netdata` tidak ada di Debian 13).
 
 ```bash
 curl -fsSL https://get.netdata.cloud/kickstart.sh -o /tmp/kickstart.sh
-timeout 900 sh /tmp/kickstart.sh --non-interactive || apt install -y netdata
+sh /tmp/kickstart.sh --non-interactive --static-only --disable-telemetry
 ```
 
-Config kolektor SNMP v2c ke MikroTik (SNMP di router harus aktif, lihat [mikrotik.md](mikrotik.md)).
+Config kolektor SNMP v2c ke MikroTik (SNMP di router harus aktif, lihat [mikrotik.md](mikrotik.md)). Lokasi config: `/opt/netdata/etc/netdata/go.d/snmp.conf`.
 
 ```bash
-CONF=/etc/netdata
-[ -d /opt/netdata/etc/netdata ] && CONF=/opt/netdata/etc/netdata
-mkdir -p "$CONF/go.d"
+mkdir -p /opt/netdata/etc/netdata/go.d
 
-cat > "$CONF/go.d/snmp.conf" <<'EOF'
+cat > /opt/netdata/etc/netdata/go.d/snmp.conf <<'EOF'
 jobs:
   - name: mikrotik
     hostname: 192.168.30.1
@@ -149,6 +147,8 @@ jobs:
       version: 2
 EOF
 ```
+
+Catatan: kalau Netdata dipasang lewat `apt install -y netdata` (hanya Debian 12), lokasi config-nya `/etc/netdata/go.d/snmp.conf`.
 
 ## 6. Restart & Cek Status
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Otomatisasi server Ujian Praktik TKJ - SMK Wirasaba
-# Target: LXC Debian 13 (192.168.30.10/24, GW 192.168.30.1). Jalankan sebagai root.
+# Target: LXC Debian 12/13 (192.168.30.10/24, GW 192.168.30.1). Jalankan sebagai root.
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
@@ -116,14 +116,14 @@ apache2ctl configtest
 
 echo "==> [5/6] Monitoring (Netdata + SNMP router)"
 if curl -fsSL --max-time 60 https://get.netdata.cloud/kickstart.sh -o /tmp/kickstart.sh \
-   && timeout 900 sh /tmp/kickstart.sh --non-interactive; then
-  echo "Netdata terpasang via kickstart"
+   && timeout 900 sh /tmp/kickstart.sh --non-interactive --static-only --disable-telemetry; then
+  echo "Netdata terpasang via kickstart (static)"
 else
-  echo "Kickstart gagal/timeout -> fallback ke apt"
+  echo "Kickstart gagal -> coba fallback ke apt (khusus Debian 12)"
   apt-get install -y netdata
 fi
 
-# Folder config: static build (/opt/netdata) atau paket apt (/etc/netdata)
+# Folder config: static build di /opt/netdata, kalau pakai apt (Debian 12) di /etc/netdata
 CONF=/etc/netdata
 [ -d /opt/netdata/etc/netdata ] && CONF=/opt/netdata/etc/netdata
 mkdir -p "$CONF/go.d"

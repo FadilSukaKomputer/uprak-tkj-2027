@@ -31,7 +31,7 @@ Kumpulan konfigurasi dan script Ujian Praktik TKJ SMK Wirasaba.
 
 Prasyarat:
 
-- LXC Debian 13 di Proxmox dengan **Nesting aktif** (Options > Features > Nesting)
+- LXC **Debian 12 (Bookworm) atau Debian 13 (Trixie)** di Proxmox, termasuk nested virtualization, dengan **Nesting aktif** (Options > Features > Nesting)
 - IP static `192.168.30.10/24`, gateway `192.168.30.1` (MikroTik), dan akses internet
 - Login sebagai `root` (tanpa `sudo`)
 - MikroTik A sudah dikonfigurasi (termasuk `/snmp set enabled=yes`), lihat [mikrotik.md](ujian-asj/mikrotik.md). Klien VLAN 10 dan 20 otomatis memakai DNS `192.168.30.10` dari DHCP.
@@ -48,6 +48,7 @@ Catatan:
 - Script otomatis `git clone` repo ini ke `/opt/ujian-tkj` untuk mengambil folder `web/`. Isi Biodata di `ujian-asj/lxc-auto/web/index.html` dan push ke GitHub **sebelum** menjalankan perintah di atas.
 - Tanpa GitHub (folder repo sudah ada di LXC): `cd ujian-asj/lxc-auto && bash setup.sh`
 - Tanpa script: ikuti [lxc-manual.md](ujian-asj/lxc-manual.md).
+- Netdata dipasang sebagai static build di `/opt/netdata`, tanpa bergantung pada repo `apt` (paket `netdata` tidak ada di Debian 13). Fallback `apt` hanya berlaku untuk Debian 12.
 
 ## Checklist Pengujian
 
