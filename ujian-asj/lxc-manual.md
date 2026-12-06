@@ -14,7 +14,9 @@ apt update
 apt install -y bind9 bind9utils apache2 openssl curl git snmp
 ```
 
-## 2. Konfigurasi BIND9 (lab-smk.wirasaba.net)
+## 2. Konfigurasi BIND9 (Forward + Reverse Zone)
+
+Opsi (forwarder 8.8.8.8) dan daftar zone: forward `lab-smk.wirasaba.net` dan reverse `30.168.192.in-addr.arpa`.
 
 ```bash
 cat > /etc/bind/named.conf.options <<'EOF'
@@ -33,8 +35,17 @@ zone "lab-smk.wirasaba.net" {
     type master;
     file "/etc/bind/db.lab-smk.wirasaba.net";
 };
-EOF
 
+zone "30.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.30.168.192";
+};
+EOF
+```
+
+Forward zone (nama ke IP):
+
+```bash
 cat > /etc/bind/db.lab-smk.wirasaba.net <<'EOF'
 $TTL 604800
 @   IN  SOA lab-smk.wirasaba.net. admin.lab-smk.wirasaba.net. (
@@ -48,9 +59,32 @@ $TTL 604800
 www     IN  A   192.168.30.10
 monitor IN  A   192.168.30.10
 EOF
+```
 
+Reverse zone (IP ke nama, supaya `nslookup 192.168.30.10` berhasil):
+
+```bash
+cat > /etc/bind/db.30.168.192 <<'EOF'
+$TTL 604800
+@   IN  SOA lab-smk.wirasaba.net. admin.lab-smk.wirasaba.net. (
+            1                 ; serial
+            604800            ; refresh
+            86400             ; retry
+            2419200           ; expire
+            604800 )          ; negative cache TTL
+@   IN  NS  lab-smk.wirasaba.net.
+10  IN  PTR lab-smk.wirasaba.net.
+10  IN  PTR www.lab-smk.wirasaba.net.
+10  IN  PTR monitor.lab-smk.wirasaba.net.
+EOF
+```
+
+Cek konfigurasi:
+
+```bash
 named-checkconf
 named-checkzone lab-smk.wirasaba.net /etc/bind/db.lab-smk.wirasaba.net
+named-checkzone 30.168.192.in-addr.arpa /etc/bind/db.30.168.192
 ```
 
 ## 3. Generate SSL Self-Signed (SAN)
@@ -158,12 +192,13 @@ systemctl is-active named apache2 netdata
 snmpget -v2c -c public 192.168.30.1 1.3.6.1.2.1.1.5.0
 ```
 
-Ketiga layanan harus `active`, dan `snmpget` menampilkan nama router. Tes dari PC klien:
+Ketiga layanan harus `active`, dan `snmpget` menampilkan nama router. Tes dari PC klien (tes terakhir adalah reverse lookup, hasilnya tiga nama domain):
 
 ```
 nslookup lab-smk.wirasaba.net 192.168.30.10
 nslookup www.lab-smk.wirasaba.net 192.168.30.10
 nslookup monitor.lab-smk.wirasaba.net 192.168.30.10
+nslookup 192.168.30.10 192.168.30.10
 ```
 
 Lalu buka `https://lab-smk.wirasaba.net` dan `https://monitor.lab-smk.wirasaba.net` (peringatan sertifikat itu normal karena self-signed).
