@@ -25,6 +25,9 @@ if [ ! -d "$SRC/web" ]; then
 fi
 
 echo "==> [2/6] DNS Server (BIND9)"
+IFS=. read -r O1 O2 O3 O4 <<< "$IP"   # pecah IP untuk reverse zone
+REV="$O3.$O2.$O1.in-addr.arpa"
+
 cat > /etc/bind/named.conf.options <<EOF
 options {
     directory "/var/cache/bind";
@@ -40,6 +43,11 @@ cat > /etc/bind/named.conf.local <<EOF
 zone "$DOMAIN" {
     type master;
     file "/etc/bind/db.$DOMAIN";
+};
+
+zone "$REV" {
+    type master;
+    file "/etc/bind/db.$O3.$O2.$O1";
 };
 EOF
 
@@ -57,8 +65,23 @@ www     IN  A   $IP
 monitor IN  A   $IP
 EOF
 
+cat > "/etc/bind/db.$O3.$O2.$O1" <<EOF
+\$TTL 604800
+@   IN  SOA $DOMAIN. admin.$DOMAIN. (
+            $(date +%Y%m%d)01 ; serial
+            604800            ; refresh
+            86400             ; retry
+            2419200           ; expire
+            604800 )          ; negative cache TTL
+@   IN  NS  $DOMAIN.
+$O4  IN  PTR $DOMAIN.
+$O4  IN  PTR www.$DOMAIN.
+$O4  IN  PTR monitor.$DOMAIN.
+EOF
+
 named-checkconf
 named-checkzone "$DOMAIN" "/etc/bind/db.$DOMAIN"
+named-checkzone "$REV" "/etc/bind/db.$O3.$O2.$O1"
 
 echo "==> [3/6] Sertifikat SSL self-signed (1 sertifikat, 3 SAN)"
 mkdir -p "$SSL_DIR"
