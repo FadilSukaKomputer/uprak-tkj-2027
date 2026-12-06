@@ -52,7 +52,7 @@ add name=dhcp-wlan interface=wlan1 address-pool=pool-wlan disabled=no
 /interface wireless security-profiles
 add name=pass-wifi mode=dynamic-keys authentication-types=wpa2-psk wpa2-pre-shared-key=12345678
 /interface wireless
-set wlan1 mode=ap-bridge band=2ghz-b/g/n ssid="Fadillah_NoAbsen" security-profile=pass-wifi disabled=no
+set wlan1 mode=ap-bridge band=2ghz-b/g/n ssid="siswa_NoAbsen" security-profile=pass-wifi disabled=no
 
 # 7. Hotspot & 5 User + Limit Bandwidth
 /ip hotspot profile
