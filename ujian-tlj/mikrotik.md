@@ -56,7 +56,7 @@ set wlan1 mode=ap-bridge band=2ghz-b/g/n ssid="siswa_NoAbsen" security-profile=p
 
 # 7. Hotspot & 5 User + Limit Bandwidth
 /ip hotspot profile
-add name=hsprof-smk hotspot-address=192.168.20.1 dns-name=portalsmk.sch.id html-directory=hotspot
+add name=hsprof-smk hotspot-address=192.168.20.1 dns-name=portalsmk.sch.id html-directory=hotspot use-cookie=no http-chap=yes http-cookie-lifetime=3d https=yes http-pap=yes
 /ip hotspot
 add name=hotspot-smk interface=wlan1 address-pool=pool-wlan profile=hsprof-smk disabled=no
 
